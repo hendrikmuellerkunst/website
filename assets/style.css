@@ -1,0 +1,301 @@
+/* Hendrik Müller – Gemalte Technik
+   Farben und Schriften stehen ganz oben. Alles andere baut darauf auf. */
+
+@font-face {
+  font-family: "Libre Bodoni";
+  src: url("fonts/libre-bodoni.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Libre Bodoni";
+  src: url("fonts/libre-bodoni-kursiv.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken-grotesk.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("fonts/hanken-grotesk-kursiv.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --wand: #eeefec;        /* Galeriewand */
+  --wand-tief: #e3e4e0;   /* Hintergrund hinter Bildern, solange sie laden */
+  --papier: #ffffff;      /* Bildschilder */
+  --graphit: #22252a;     /* Text */
+  --grau: #5c6168;        /* Nebentext */
+  --linie: #d2d4d0;
+  --petrol: #245a6d;      /* Links */
+  --serif: "Libre Bodoni", "Bodoni 72", Georgia, serif;
+  --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --rand: clamp(1.25rem, 4vw, 3.5rem);
+  --breite: 82rem;
+  --zeile: 15rem;         /* Bildhöhe in den Galerien */
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--wand);
+  color: var(--graphit);
+  font-family: var(--sans);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--petrol); text-decoration-thickness: 1px; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--petrol); outline-offset: 3px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.1; margin: 0; }
+
+.sprung {
+  position: absolute; left: 1rem; top: -4rem;
+  background: var(--papier); padding: .5rem 1rem; z-index: 10;
+}
+.sprung:focus { top: 1rem; }
+
+/* ---------- Kopf ---------- */
+
+.kopf {
+  width: min(100% - 2 * var(--rand), var(--breite));
+  margin: 0 auto;
+  padding: 1.5rem 0 1.25rem;
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: .75rem 2rem;
+  border-bottom: 1px solid var(--linie);
+}
+.marke {
+  font-family: var(--serif); font-size: 1.6rem; font-weight: 500;
+  color: var(--graphit); text-decoration: none; letter-spacing: .01em;
+}
+.kopf ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.6rem; }
+.kopf nav a {
+  color: var(--graphit); text-decoration: none; font-size: 1.05rem;
+  padding: .3rem 0; border-bottom: 2px solid transparent;
+}
+.kopf nav a:hover { border-bottom-color: var(--linie); }
+.kopf nav a[aria-current="page"] { border-bottom-color: var(--petrol); }
+.kopf nav .sprache { padding-left: 1.6rem; border-left: 1px solid var(--linie); }
+.kopf nav .sprache a { color: var(--grau); }
+
+main > * {
+  width: min(100% - 2 * var(--rand), var(--breite));
+  margin-inline: auto;
+}
+
+/* ---------- Startseite ---------- */
+
+.buehne { padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 5vw, 3.5rem); }
+.buehne h1 {
+  font-size: clamp(3.4rem, 11vw, 9.5rem);
+  font-weight: 500;
+  line-height: .95;
+  letter-spacing: -.015em;
+}
+.buehne .motto {
+  font-family: var(--serif); font-style: italic; font-weight: 400;
+  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  margin: .6rem 0 0;
+}
+.buehne .willkommen { margin: 1.25rem 0 0; color: var(--grau); font-size: 1.2rem; }
+
+.hauptbild {
+  width: 100%; max-width: 120rem;
+  margin-top: 0; margin-bottom: clamp(4rem, 9vw, 7rem);
+}
+.hauptbild img { width: 100%; }
+.hauptbild .schild { margin-right: max(var(--rand), (100% - var(--breite)) / 2); }
+
+/* Das Bildschild, wie neben einem Gemälde im Museum */
+.schild, .werk figcaption {
+  display: flex; flex-direction: column;
+  font-size: .95rem; line-height: 1.45; color: var(--grau);
+}
+.schild {
+  width: max-content; max-width: 100%;
+  margin: 1.1rem 0 0 auto;
+  padding: .9rem 1.2rem 1rem;
+  background: var(--papier);
+  border: 1px solid var(--linie);
+}
+.titel {
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: 1.2rem; line-height: 1.25; color: var(--graphit);
+  margin-bottom: .2rem;
+}
+
+.raeume {
+  display: grid; grid-template-columns: 1fr 1fr;
+  column-gap: clamp(2rem, 6vw, 6rem); row-gap: 3rem;
+  margin-bottom: clamp(4rem, 9vw, 7rem);
+}
+.raum {
+  display: grid; grid-row: span 2; grid-template-rows: subgrid;
+  color: var(--graphit); text-decoration: none;
+}
+.raum img { align-self: center; justify-self: start; width: auto; max-width: 100%; max-height: 24rem; }
+.raum-text { display: flex; flex-direction: column; gap: .25rem; color: var(--grau); padding-top: 1.25rem; }
+.raum-titel {
+  font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); color: var(--graphit);
+  line-height: 1.1;
+}
+.raum:hover .raum-titel { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+
+.vorstellung {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(2rem, 5vw, 4.5rem); align-items: center;
+  padding-top: clamp(3rem, 7vw, 5rem);
+  margin-bottom: clamp(4rem, 9vw, 7rem);
+  border-top: 1px solid var(--linie);
+}
+.vorstellung p { font-size: 1.3rem; line-height: 1.55; max-width: 34em; margin: 0 0 1rem; }
+.vorstellung p:first-child { font-family: var(--serif); font-size: clamp(1.4rem, 2.4vw, 1.85rem); line-height: 1.4; }
+
+/* ---------- Galerien ---------- */
+
+.seitenkopf { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2rem, 4vw, 3rem); }
+.seitenkopf h1, .text h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); }
+.seitenkopf p { max-width: 40em; margin: 1rem 0 0; color: var(--grau); }
+
+/* Bilder in Reihen gleicher Höhe, die Reihenfolge bleibt erhalten.
+   --r ist das Seitenverhältnis (Breite geteilt durch Höhe) eines Bildes. */
+.galerie {
+  display: flex; flex-wrap: wrap;
+  gap: 3.25rem 2rem;
+  margin-bottom: clamp(4rem, 9vw, 7rem);
+}
+.galerie::after { content: ""; flex-grow: 999; }
+.werk {
+  flex: calc(var(--r, 1.4) * 10) 1 calc(var(--r, 1.4) * var(--zeile));
+  min-width: min(100%, 10rem);
+  margin: 0;
+}
+.werk a { display: block; cursor: zoom-in; }
+.werk img {
+  width: 100%;
+  aspect-ratio: var(--r, 1.4);
+  object-fit: contain;
+  background: var(--wand-tief);
+}
+.werk figcaption { padding-top: .85rem; }
+.hinweis { margin-top: .15rem; color: var(--graphit); }
+
+/* ---------- Textseiten ---------- */
+
+.text { padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(4rem, 9vw, 7rem); }
+.text > * { max-width: 44rem; }
+.text.breit > * { max-width: 60rem; }
+.text h1 { margin-bottom: 1.75rem; }
+.text h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin: 3rem 0 1rem; }
+.text p { margin: 0 0 1.1rem; }
+.text .einleitung { font-size: 1.25rem; color: var(--grau); }
+
+.portrait { margin: 0 0 2.5rem; }
+.portrait figcaption { font-size: .95rem; color: var(--grau); margin-top: .7rem; }
+
+blockquote {
+  margin: 2rem 0; padding: 0 0 0 1.5rem;
+  border-left: 2px solid var(--petrol);
+  font-family: var(--serif); font-style: italic; font-size: 1.3rem; line-height: 1.5;
+}
+blockquote p { margin: 0 0 .6rem; }
+blockquote footer { font-family: var(--sans); font-style: normal; font-size: .95rem; color: var(--grau); }
+
+.links { list-style: none; padding: 0; margin: 0; }
+.links li { padding: .85rem 0; border-bottom: 1px solid var(--linie); }
+.links li span { display: block; font-size: .95rem; color: var(--grau); }
+
+.jahr { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.5rem; padding: 1.75rem 0; border-top: 1px solid var(--linie); }
+.jahr h2 { margin: 0; font-size: 2rem; }
+.jahr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.jahr strong { font-weight: 600; }
+.datum { display: block; color: var(--grau); font-size: 1rem; }
+
+.karte { background: var(--papier); border: 1px solid var(--linie); padding: clamp(1.5rem, 4vw, 2.5rem); margin-top: 2rem; }
+.karte address { font-style: normal; font-size: 1.25rem; line-height: 1.5; margin-bottom: 1rem; }
+.karte dl { display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.5rem; margin: 1.5rem 0; }
+.karte dt { color: var(--grau); }
+.karte dd { margin: 0; }
+
+/* ---------- Fuß ---------- */
+
+.fuss {
+  width: min(100% - 2 * var(--rand), var(--breite));
+  margin: 0 auto; padding: 2.5rem 0 3rem;
+  border-top: 1px solid var(--linie);
+  display: flex; flex-wrap: wrap; gap: 1rem 3rem; align-items: flex-start; justify-content: space-between;
+  font-size: 1rem; color: var(--grau);
+}
+.fuss p { margin: 0; }
+.fuss ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+.fuss .klein { flex-basis: 100%; font-size: .9rem; }
+
+/* ---------- Großansicht ---------- */
+
+.grossansicht {
+  width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: rgba(20, 22, 25, .97); color: #e9eae7;
+}
+.grossansicht::backdrop { background: rgba(20, 22, 25, .97); }
+.grossansicht[open] { display: grid; grid-template-rows: 1fr auto; }
+.grossansicht figure { margin: 0; display: grid; grid-template-rows: 1fr auto; min-height: 0; padding: 3.5rem 4.5rem 1rem; }
+.grossansicht img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.grossansicht figcaption { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 1rem; font-size: 1rem; color: #b9bcb8; }
+.grossansicht .titel { color: #f4f4f2; }
+.grossansicht .hinweis { color: #e9eae7; }
+.grossansicht button {
+  position: absolute; background: none; border: 0; color: #f4f4f2; cursor: pointer;
+  font: inherit; font-size: 1.05rem; padding: .9rem 1rem; line-height: 1;
+}
+.grossansicht button:hover { text-decoration: underline; text-underline-offset: .2em; }
+.grossansicht .schliessen { top: .5rem; right: .75rem; }
+.grossansicht .zurueck, .grossansicht .weiter { top: 50%; transform: translateY(-50%); font-size: 2.6rem; font-family: var(--serif); padding: 1rem; }
+.grossansicht .zurueck { left: .25rem; }
+.grossansicht .weiter { right: .25rem; }
+.grossansicht :focus-visible { outline-color: #f4f4f2; }
+.grossansicht .zaehler { position: absolute; top: 1.4rem; left: 1.25rem; font-size: .95rem; color: #9da09c; margin: 0; }
+
+/* ---------- Kleine Bildschirme ---------- */
+
+@media (max-width: 760px) {
+  :root { --zeile: 9.5rem; }
+  body { font-size: 1.0625rem; }
+  .raeume, .vorstellung { grid-template-columns: 1fr; }
+  .raum { grid-row: auto; grid-template-rows: auto; }
+  .hauptbild img { aspect-ratio: 5 / 4; object-fit: cover; }
+  .hauptbild .schild { margin-left: var(--rand); }
+  .jahr { grid-template-columns: 1fr; gap: .75rem; }
+  .galerie { gap: 2.5rem 1.25rem; }
+  .grossansicht figure { padding: 3.5rem .75rem 4.5rem; }
+  .grossansicht .zurueck, .grossansicht .weiter { top: auto; bottom: .5rem; transform: none; font-size: 2.2rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grossansicht[open] { animation: einblenden .18s ease-out; }
+  @keyframes einblenden { from { opacity: 0; } to { opacity: 1; } }
+}
+
+@media print {
+  .kopf nav, .fuss ul { display: none; }
+  body { background: #fff; }
+}
